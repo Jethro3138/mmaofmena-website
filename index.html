@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMA of Mena</title>
+<meta name="claude:search" content="A simple member website for a church vehicle aid program. Members pick the right form for adding a vehicle, removing a sold vehicle, reporting a payment or an accident, open their own document folder, read the bylaws, and officers can sign in to an admin page. Black, red and white layout with large buttons, a country road illustration, and a contact section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Merriweather+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#555555,#b5b5b5);--main:light-dark(#c8102e,#e0283f);--dark:#111111;--band:light-dark(#f4f4f4,#1c1c1c);--line:light-dark(#dddddd,#333333);--accent:light-dark(#c8102e,#ff5a6a);--card:light-dark(#ffffff,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Merriweather Sans",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
+a{color:var(--main)}
+h1,h2{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--dark);color:#fff;border-bottom:4px solid #c8102e}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
+.logo{font-family:"Merriweather Sans",sans-serif;font-weight:800;font-size:22px;color:#fff;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page],nav a:hover{background:#c8102e}
+nav a.adm{border:1px solid rgba(255,255,255,.5);font-size:14px}
+.hero{background:var(--dark);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end;padding-top:24px}
+.hero p{font-size:19px;max-width:32em;opacity:.95}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#c8102e;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;min-height:48px;margin:6px 8px 24px 0;font-size:18px}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+section{padding:44px 0}
+.band{background:var(--band)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.card p{margin:0 0 10px;color:var(--soft)}
+.card .go{margin-top:auto;display:block;text-align:center;background:var(--main);color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:10px;min-height:48px;font-size:18px}
+.card .go.wait{background:transparent;color:var(--soft);border:2px dashed var(--line);cursor:default}
+.tag{font-size:14px;font-weight:700;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding-left:52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;display:grid;place-items:center}
+.note{border-left:4px solid var(--accent);background:var(--band);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+.page{display:none}.page.on{display:block}
+.bylaws article{max-width:720px}
+.bylaws h3{margin-top:28px}
+.ph{color:var(--soft);font-style:italic}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0}
+.contact dt{font-weight:700}.contact dd{margin:0}
+footer{background:var(--dark);color:#fff;border-top:4px solid #c8102e;padding:22px 0;font-size:15px}
+footer a{color:#fff}
+.draft{background:#c8102e;color:#fff;text-align:center;font-size:14px;padding:6px 10px}
+.lf{display:grid;gap:8px;max-width:360px}
+.lf input{font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
+.lf .go,button.go{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;background:var(--main);color:#fff;padding:13px;border-radius:10px;min-height:48px;margin-top:8px}
+.go.big{display:inline-flex;justify-content:center;background:#c8102e;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px 28px;border-radius:10px;min-height:56px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.linkbtn{background:none;border:0;color:var(--main);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+.toc a{background:var(--band);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.bylaws h2{margin-top:36px;padding-top:8px;border-top:2px solid var(--line)}
+.bylaws li{margin-bottom:10px}.bylaws ol ol{margin-top:8px}
+.units{border-collapse:collapse;width:100%;margin:8px 0 20px;font-size:16px}
+.units caption{text-align:left;font-weight:700;padding:6px 0}
+.units th,.units td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.units th{background:var(--band)}.units td:first-child{font-weight:700;white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home">MMA of Mena</a>
+  <nav>
+    <a href="#home" data-p="home">Home</a>
+    <a href="#forms" data-p="forms">Forms</a>
+    <a href="#documents" data-p="documents">My documents</a>
+    <a href="#bylaws" data-p="bylaws">Bylaws</a>
+    <a href="#contact" data-p="contact">Contact</a>
+    <a href="#admin" data-p="admin" class="adm">Admin login</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Your vehicle aid, made simple</h1>
+      <p>MMA of Mena is the local chapter of Mennonite Motorist Aid for the members of Mt. Zion and Harmony. Use this site to tell us about a new or sold vehicle, report a payment, or read the bylaws.</p>
+      <a class="btn" href="#forms">Find the right form</a>
+      <a class="btn alt" href="#documents">My documents</a>
+    </div>
+    <svg viewBox="0 0 520 300" role="img" aria-label="A pickup truck on a country road between green hills">
+      <path d="M0 170 Q120 110 240 150 T520 120 V300 H0Z" fill="#2a2a2a"/>
+      <path d="M0 210 Q160 160 300 200 T520 180 V300 H0Z" fill="#3a3a3a"/>
+      <circle cx="430" cy="70" r="34" fill="#ffffff"/>
+      <path d="M180 300 L250 190 H290 L380 300Z" fill="#6b6b6b"/>
+      <path d="M268 200 V214 M266 232 V252 M262 272 V296" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(60 205)">
+        <rect x="0" y="22" width="150" height="34" rx="6" fill="#c8102e"/>
+        <path d="M70 22 V0 H118 L140 22Z" fill="#c8102e"/>
+        <path d="M78 6 H114 L130 22 H78Z" fill="#dfeef4"/>
+        <rect x="140" y="32" width="12" height="8" rx="2" fill="#f3d27a"/>
+        <circle cx="32" cy="58" r="15" fill="#1d2622"/><circle cx="32" cy="58" r="6" fill="#c9cfc9"/>
+        <circle cx="118" cy="58" r="15" fill="#1d2622"/><circle cx="118" cy="58" r="6" fill="#c9cfc9"/>
+      </g>
+      <g fill="#1e1e1e"><circle cx="40" cy="150" r="18"/><circle cx="70" cy="140" r="22"/><circle cx="470" cy="150" r="20"/></g>
+    </svg>
+  </div></div>
+
+  <section><div class="wrap">
+    <h2>What do you need to do?</h2>
+    <div class="grid" id="quick"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick your form.</strong><br>Choose what happened: a new vehicle, a sold vehicle, a payment, or an accident.</li>
+      <li><strong>Fill it out on your phone or computer.</strong><br>It takes a few minutes. Have your VIN and title handy for vehicles.</li>
+      <li><strong>We take it from there.</strong><br>The secretary gets your form, updates the state, and emails your state letter.</li>
+    </ol>
+  </div></section>
+</div>
+
+<!-- FORMS -->
+<div class="page" id="p-forms">
+  <section><div class="wrap">
+    <h1>Member forms</h1>
+    <p>Pick the one that fits. If you are not sure, call or email us and we will help.</p>
+    <div class="grid" id="all"></div>
+    <div class="note"><strong>Need a copy of your state letter or policy?</strong> Email <strong>mmaofmena@gmail.com</strong> with your name and the vehicle, and we will send it to you.</div>
+  </div></section>
+</div>
+
+<!-- DOCUMENTS -->
+<div class="page" id="p-documents">
+  <section><div class="wrap">
+    <h1>My documents</h1>
+    <p>Your MMA policy, your state letters, and your assessment bills are kept in your own folder. Sign in with your phone number and your birthday to open it.</p>
+    <div class="signin">
+      <form class="lf" data-x="d">
+        <label for="dph">Phone number</label>
+        <input id="dph" type="tel" inputmode="tel" autocomplete="tel" placeholder="479-555-1234" required>
+        <label for="dpin">PIN (your birthday as 8 numbers, like 03151980 for March 15, 1980)</label>
+        <input id="dpin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+        <button type="submit" class="go">Sign in</button>
+        <p class="tag msg" role="status"></p>
+      </form>
+    </div>
+    <div class="signedin" hidden>
+      <h2 class="hi"></h2>
+      <a class="go big folder" href="#" target="_blank" rel="noopener">Open my documents</a>
+      <p><button type="button" class="linkbtn out">Sign out</button></p>
+    </div>
+    <div class="grid" style="margin-top:28px">
+      <div class="card"><h3>What's in your folder</h3><p>Your MMA policy, a state letter for each vehicle, and your assessment bills. New letters are added when you report a new vehicle.</p></div>
+      <div class="card"><h3>Can't get in or can't find your papers?</h3><p>Call or text Jethro at 479-469-3138, or email mmaofmena@gmail.com.</p><div class="duo"><a class="go" href="tel:+14794693138">Call</a><a class="go" href="sms:+14794693138">Text</a></div></div>
+    </div>
+    <div class="note">You can view and print your documents, but you can't change or delete them. Please don't share your folder link with others.</div>
+  </div></section>
+</div>
+
+<!-- BYLAWS -->
+<div class="page bylaws" id="p-bylaws">
+  <section><div class="wrap"><article>
+    <h1>MMA bylaws</h1>
+    <p class="ph">Mennonite Motorist Aid Constitution and By-laws. Revised February 7, 2026.</p>
+    <nav class="toc" aria-label="Bylaws sections">
+      <a href="#bylaws" data-to="b-gov">Governance</a><a href="#bylaws" data-to="b-church">Church participation</a><a href="#bylaws" data-to="b-member">Members</a><a href="#bylaws" data-to="b-cover">Coverage</a><a href="#bylaws" data-to="b-units">Units</a><a href="#bylaws" data-to="b-vehicle">Vehicles</a><a href="#bylaws" data-to="b-claims">Claims</a><a href="#bylaws" data-to="b-limits">Limits</a>
+    </nav>
+    <p>Mennonite Motorist Aid (MMA) has been established due to the conviction for a Biblical way to meet the needs of our brethren in the event of automobile accidents. MMA is not a commercial insurance company nor will it operate as such. It is better described as a brotherhood aid sharing plan. Its intent and purpose is to enable the church to share in the needs and obligations of its members. May this plan be a means of keeping alive the Biblical teachings of meeting our own obligations and providing an opportunity and privilege to share financial burdens with those of “like precious faith” (2 Peter 1:1; Galatians 6:10).</p>
+    <p>The Word of God is the basis and foundation of MMA. Its mode of operation shall be governed by this scriptural guideline: <strong>“Bear ye one another’s burdens, and so fulfil the law of Christ”</strong> (Galatians 6:2).</p>
+    <p>The following by-laws and guidelines shall govern and direct the function of MMA.</p>
+
+    <h2 id="b-gov">Governance</h2>
+    <ol start="1">
+      <li>The MMA board shall consist of five (5) members: the Administrator, the Assistant Administrator, the Secretary, and two Board members at large. The Board members will have rotating 5-year terms, with one Board member coming up for replacement or re-election each year. This election is to be conducted by the attending MMA representatives at the annual leveling meeting. The Board shall organize into its offices immediately after the annual meeting.</li>
+      <li>The MMA leveling meeting shall be held annually on the first Saturday in February. As a means of staying informed and involved, all MMA representatives are expected to attend the annual leveling meeting.</li>
+      <li>These By-laws may be revised as necessary by a 70% majority of votes cast by MMA representatives present.</li>
+    </ol>
+
+    <h2 id="b-church">Church participation</h2>
+    <ol start="4">
+      <li>The number of churches permitted to become members of MMA shall be at the discretion of the MMA representatives. Re-grouping into smaller, independent organizations will be considered based on the geographical location of the MMA member churches at such a time that the MMA representatives determine suitable.</li>
+      <li>Membership in MMA is open to interested churches at the discretion and approval of the MMA board upon the applicant church’s acceptance of MMA’s rules, policies, and guidelines. As part of the membership review process, whenever practical, a presentation explaining the function and operation of the MMA program shall be given at the applicant church by a member of the MMA board.</li>
+      <li>As a means of keeping MMA membership to those of conservative minded churches, those that permit the use of the radio shall not be accepted as members of MMA.</li>
+      <li>Churches approved for membership within MMA are responsible to satisfactorily meet the regulations of the state in which they reside.</li>
+      <li>The local congregation shall establish and maintain an account for the deposit of entry fees and assessments, and as a source of funds for the payment of claims in the event of accidents. Where compliance with state regulations is facilitated by using a single, central account for all of the participating churches in a given state, a single, central account is permitted. If the needs are greater than can be met by the local MMA congregation, other MMA congregations will share in meeting those needs. No MMA bank account shall be closed until all outstanding claims have been paid and final leveling has been satisfied. The local congregation shall appoint a representative, assisted by local brethren, to administer the MMA program. To provide continuity and consistency, this position should not change frequently.</li>
+    </ol>
+
+    <h2 id="b-member">Member eligibility and responsibility</h2>
+    <ol start="9">
+      <li>MMA program eligibility:
+        <ol type="a">
+          <li>The MMA aid program is only available to members and/or proving members of the participating churches.</li>
+          <li>Fathers bear responsibility for the eligibility of their youth. Non-member youth who drive their parents’ vehicles must be accountable to parents in order to be eligible. Where accountability and eligibility are questionable, the local committee and/or ministry will assist in making a decision.</li>
+          <li>Parents must take responsibility for monitoring and encouraging safe driving habits for all drivers in their household.</li>
+          <li>Individuals under age twenty-one shall not be provided coverage unless the parent’s vehicle is also being covered by MMA. Some exceptions may apply.</li>
+          <li>MMA coverage should be cancelled by written notice to those whose church membership terminates.</li>
+        </ol></li>
+      <li>Personal responsibility:
+        <ol type="a">
+          <li>All members driving with MMA coverage are expected to be conscientious in carefully observing all traffic laws and regulations.</li>
+          <li>Deliberate and habitual violation of traffic laws is just cause for termination of MMA coverage.</li>
+        </ol></li>
+      <li>Members transferring to another fellowship shall continue to be covered by MMA until the transfer is complete. Unit funds may be transferred to participating congregations when a member transfers their church membership.</li>
+    </ol>
+
+    <h2 id="b-cover">Coverage provided</h2>
+    <p>Liability, collision, comprehensive, and personal injury.</p>
+    <ol start="12">
+      <li>MMA provides liability, collision, comprehensive, and personal injury coverage. These are defined as follows:
+        <ol type="a">
+          <li><strong>Liability:</strong> Property damage and/or bodily injury or death of a third party caused by a vehicle covered by MMA.</li>
+          <li><strong>Collision:</strong> Damage to an MMA member’s vehicle due to collision while the vehicle is being operated, and/or bodily injury to the MMA member and their dependents who are passengers in a vehicle covered by MMA.</li>
+          <li><strong>Comprehensive:</strong> Covers the void that does not apply to collision and liability coverage. Examples would include fire, windstorm, hail, vandalism, theft, animals, birds, etc.</li>
+          <li><strong>Personal injury:</strong> Any bodily injury or death of a person as a result of a vehicle accident caused by an MMA covered vehicle.</li>
+        </ol></li>
+      <li>Because MMA does not exceed a State’s minimum limits of liability, MMA cannot provide liability coverage for vehicles subject to Federal DOT insurance regulations.</li>
+    </ol>
+
+    <h2 id="b-units">Coverage definitions (units)</h2>
+    <ol start="14">
+      <li>For the purpose of establishing coverage levels and values as well as for assessment purposes, the members of MMA shall purchase units of coverage based on the value of the vehicle. A $200 deposit shall be assessed for each unit entered in the program. Unit deposits shall be considered non-refundable unless and until a member is no longer a part of MMA, and all past assessments are paid in full. Units shall be purchased based on the following coverage levels:</li>
+    </ol>
+    <table class="units"><thead><tr><th>Units</th><th>Coverage</th></tr></thead><tbody>
+      <tr><td>1.0</td><td>Liability only</td></tr>
+      <tr><td>2.0</td><td>Liability plus comprehensive / collision up to $5,000</td></tr>
+      <tr><td>2.5</td><td>Liability plus comprehensive / collision up to $11,000</td></tr>
+      <tr><td>3.0</td><td>Liability plus comprehensive / collision up to $18,000</td></tr>
+      <tr><td>3.5</td><td>Liability plus comprehensive / collision up to $26,000</td></tr>
+      <tr><td>4.0</td><td>Liability plus comprehensive / collision up to $35,000</td></tr>
+      <tr><td>4.5</td><td>Liability plus comprehensive / collision up to $45,000</td></tr>
+      <tr><td>5.0</td><td>Liability plus comprehensive / collision up to $56,000</td></tr>
+      <tr><td>5.5</td><td>Liability plus comprehensive / collision up to $68,000</td></tr>
+      <tr><td>6.0</td><td>Liability plus comprehensive / collision up to $81,000</td></tr>
+    </tbody></table>
+    <ol start="15">
+      <li>The owner of each vehicle shall indicate the level of collision coverage desired, subject to the guidelines as stated in by-law 9. Members also have the option of purchasing only liability coverage.</li>
+      <li>Trailer coverage will be provided by assessing the trailer or towing vehicle under the following guidelines:
+        <ol type="a">
+          <li>Liability coverage for trailers will be included without additional assessment if the gross trailer weight is 2000 lbs. or less. If collision and cargo coverage is desired, the coverage scale below shall apply.</li>
+          <li>Trailers with a gross weight of over 2000 lbs. shall be assessed a minimum of 0.5 unit for liability coverage. If trailer collision and cargo coverage is desired, the coverage scale below shall apply.</li>
+          <li>Individual circumstances may be taken into consideration. If several towing vehicles are being used for one trailer, the trailer may be listed separately for coverage.</li>
+        </ol></li>
+    </ol>
+    <table class="units"><caption>Trailer and cargo coverage</caption><thead><tr><th>Units</th><th>Coverage</th></tr></thead><tbody>
+      <tr><td>0.5</td><td>Liability (trailers over 2000 lbs. gross weight). Minimum liability coverage, by-law 14.</td></tr>
+      <tr><td>1.0</td><td>Liability plus comprehensive / collision up to $5,000</td></tr>
+      <tr><td>1.5</td><td>Liability plus comprehensive / collision up to $11,000</td></tr>
+      <tr><td>2.0</td><td>Liability plus comprehensive / collision up to $18,000</td></tr>
+      <tr><td>2.5</td><td>Liability plus comprehensive / collision up to $26,000</td></tr>
+    </tbody></table>
+    <ol start="17">
+      <li>Since the liability risk involving larger commercially used vehicles and trailers is greater, representatives should take liability risk factors into consideration when coverage is requested. The number of units required for coverage of such vehicles shall be determined by the local representative or board. Coverage of commercial vehicles shall be limited to those vehicles able to legally meet the limits of liability that also apply to non-commercial vehicles.</li>
+      <li>When a vehicle has been purchased with a bank loan and the bank is listed as the loss payee, the collision coverage shall not be less than the outstanding loan balance.</li>
+    </ol>
+
+    <h2 id="b-vehicle">Vehicle coverage and eligibility</h2>
+    <ol start="19">
+      <li>Vehicles owned by non-members are not covered.</li>
+      <li>All vehicles covered by MMA must be in keeping with the regulations of the local church and are to be maintained in safe operating condition. This includes making sure that the vehicle has good tires and brakes. Trailer hook-ups need to be adequate for the load being hauled, the lighting and braking systems in working order and adequate load restraints (chains or strap binders) in place whenever a load is being hauled, thereby avoiding unnecessary claims and possible injuries. Off-road vehicles that are licensed due to State requirements can receive liability coverage as a vehicle. All requests for vehicle coverage shall be qualified by the local representative to avoid providing coverage for vehicles classed as “high-performance,” etc.</li>
+      <li>Each vehicle covered by MMA shall carry proof of financial responsibility in the form of an identification card with the necessary information as required by the state of residence of the MMA congregation.</li>
+      <li>Coverage is provided for members using rented vehicles, known as rental reimbursement. However, in case of a claim, the deductible is $200 higher for every level of difference between: (a) coverage required for the rental vehicle value and (b) member’s highest covered vehicle value, or his liability only coverage. For example, a member’s vehicle has 2 units coverage = $5,000 vehicle value. Rental vehicle value is $17,500 = 3 units coverage required. That is 2 levels higher, from 2 to 2½ to 3 units. Increased deductible is 2 × $200 = $400. $400 + $450 = $850 total deductible.</li>
+    </ol>
+
+    <h2 id="b-claims">Claims and vehicle valuations</h2>
+    <ol start="23">
+      <li>In settling collision damage claims, settlement amounts will not go beyond:
+        <ol type="a">
+          <li>The actual value of the vehicle. (For example, 2 units of coverage equals a maximum of $5,000 of collision coverage. If the vehicle value has depreciated to $3,500, the settlement would not go beyond the actual value of the vehicle.)</li>
+          <li>The amount that applies to the number of units purchased. (For example, a vehicle listed at 2.5 units of coverage would have collision coverage to a maximum of $11,000.)</li>
+        </ol></li>
+      <li>When a vehicle is totaled and was covered for less than its actual value, the settlement for the under-covered vehicle will be equal to the collision units applied towards said vehicle, less the deductible, and the salvage value will belong to the vehicle owner. However, should an under-covered vehicle have depreciated at or below the requested coverage, the settlement would not be more than the actual value of the vehicle and the salvage value will belong to MMA.</li>
+      <li>There shall be a <strong>$450.00 deductible</strong> assessed per accident. The deductible shall apply in all accident situations, whether the coverage involves full coverage or only liability coverage. When accident settlements and claim payments are made, all vehicle values shall be established according to “book” value. All claims turned into the leveling meeting require a deductible. Congregations have autonomy to use a different policy on the local level only.</li>
+    </ol>
+
+    <h2 id="b-limits">Limits of liability</h2>
+    <ol start="26">
+      <li>The limits of liability of the MMA program are as follows:
+        <ol type="a">
+          <li>The minimum limits of liability of the State in which a member permanently resides shall apply because of bodily injury to or death of one person in any one accident.</li>
+          <li>The minimum limits of liability of the State in which a member permanently resides shall apply because of bodily injury to or death of two or more persons in any one accident.</li>
+          <li>The amount of $25,000.00 shall apply because of injury to property of others in any one accident, unless the State in which the member permanently resides has a higher limit; in which case that higher limit shall apply.</li>
+        </ol></li>
+    </ol>
+    <p class="ph">Revised 2-7-2026.</p>
+  </article></div></section>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="p-admin">
+  <section><div class="wrap">
+    <h1>Admin</h1>
+    <div class="signin">
+      <p>For MMA of Mena officers only.</p>
+      <form class="lf" data-x="a">
+        <label for="aph">Phone number</label>
+        <input id="aph" type="tel" inputmode="tel" autocomplete="tel" placeholder="479-555-1234" required>
+        <label for="apin">PIN (your birthday as 8 numbers, like 03151980 for March 15, 1980)</label>
+        <input id="apin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+        <button type="submit" class="go">Sign in</button>
+        <p class="tag msg" role="status"></p>
+      </form>
+    </div>
+    <div class="signedin" hidden>
+      <p class="hi"></p>
+      <div class="admin-body"></div>
+      <p><button type="button" class="linkbtn out">Sign out</button></p>
+    </div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page contact" id="p-contact">
+  <section><div class="wrap">
+    <h1>Contact us</h1>
+    <dl>
+      <dt>Email</dt><dd>mmaofmena@gmail.com</dd>
+      <dt>Secretary</dt><dd>Jethro Burkholder<br>479-469-3138</dd>
+      <dt>Local rep</dt><dd>Dan Hostetler<br>479-234-2126</dd>
+      <dt>Mail checks to</dt><dd>3979 Hwy 88 E, Mena AR 71953</dd>
+    </dl>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">MMA of Mena · Mennonite Motorist Aid for Mt. Zion and Harmony members · <a href="#contact">Contact</a> · <a href="#admin">Admin</a></div></footer>
+
+<script>
+{
+const forms=[
+ {t:"I got a new vehicle",d:"Add a vehicle to your coverage and get your state letter. You can send a picture of the VIN.",u:"https://form.jotform.com/262950524966063",home:1},
+ {t:"I sold or got rid of a vehicle",d:"Take a vehicle off your coverage so you stop paying for it.",u:"https://form.jotform.com/263494260412050",home:1},
+ {t:"I sent a payment",d:"Let us know you mailed a check for your assessment.",u:"https://form.jotform.com/262952940644060",home:1},
+ {t:"I had an accident",d:"Report damage or an accident so we can start a claim. You can add pictures and a police report.",u:"https://form.jotform.com/263493409871063",home:1},
+ {t:"I swapped one vehicle for another",d:"Take the old vehicle off and put the new one on in one step. You can send a picture of the VIN.",u:"https://form.jotform.com/263494242749063",home:1},
+ {t:"My address or phone changed",d:"Update your mailing address, phone, or email.",u:"https://form.jotform.com/263493411797063",home:1}
+];
+const card=f=>`<div class="card"><h3>${f.t}</h3><p>${f.d}</p>${f.u?`<a class="go" href="${f.u}" target="_blank" rel="noopener">Open form</a>`:`<span class="tag">Form coming soon</span><span class="go wait">Email us for now</span>`}</div>`;
+document.getElementById('quick').innerHTML=forms.filter(f=>f.home).map(card).join('')+'<p style="grid-column:1/-1"><a href="#forms">See all forms</a></p>';
+document.getElementById('all').innerHTML=forms.map(card).join('');
+const pages=['home','forms','documents','bylaws','contact','admin'];
+function show(){let p=location.hash.slice(1);if(!pages.includes(p))p='home';for(const x of pages)document.getElementById('p-'+x).classList.toggle('on',x===p);document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.to).scrollIntoView({behavior:'smooth'})}));
+const B={"s": "R4JT2sshUytqH0JTRHDgcQ==", "e": [{"i": "/pPRzllUjCBna+ah", "c": "OYatzdZUiEiAS0nqAI/5MCC+8pGL70rCU7GhekfQA3DxHlrRwsgw95Sd7qWO67IdDfTuH8tMTFbtCPKNMew9H+kNWXCMgGXkRy5NgSXtuoHlhkOv0OZCEhmkt/bQ/IorVonSbMHdK2wr2+1TEw+mRVlD1Pmj3f02V3OWZBL47zTElysErHv5sBDXXzSOpZrjactR31eGzng+xyhXJe+lCKH/wtmrn/iwOl+6RRM3hqsDxbg2wRPbr34WgBA9XMqtiKNc4z/MVv1JsIdHzpzecHUyXQiS74SPC7K7kSjw8zePxnhOAhknB/f0Nym/TQ/Cr9ac1sc4+s0bOgFSddy/7WN2NS1SYvbKzDL6VrCvqg+rm8r567zpgs1/E5j+w6o15nY230v+oEAVLKmQf5DXPAdY8IpQhx9JJM9h+c3hME+tlhwM9rXD1Ka9//ByRsTDFNSFQxZscf5LbQ7m+lvEpeA9VQQKGsTCTdQ3u6fUzHUUISBFZtas1Vh4dotB+1oi9oISjl7NcTKAxd7CO6Dvynn4Pv7lc7OWSfoVnx2u3a8p/RF9ZOIxtlXJBxOHjkiJvaHoY8ilJ37e4GWaP8A9udT0LhcOt5JPcNKA1TOvYA/o5aK3IFzTeN2RfSpzmsu4b4YFC3N7cMdJSaEn6jhy4ACMFW+KfVCZHzD0nkBe64hJSCBB5b5Jt+KO8cTNNmUBfAz/7zgJWS8Bb7VZrE0JOAtuBGyi1FjG7F3EqSD7KriwysqnWwa93Ouw5qV34QSBmhu16Mvyn1JIcX2aI+cei5V28XUAhacYg67dM8OrIUVWt2OvzKTJk8TBOif4AdS5sXjnguXp2gXogdk23SReWLaBcWhKP1Gkk9wcdrs7X6TbHj4NgC2mt2UrZE9gU9qudYeXyYLLTX12ApcHA6xqK58XF10Oh3drlxPsDBqzwABw/6324Kyauq5VxVAfrLTZ7qGQGpUDGXry1Tcp0SHbOl4lT8mGpd+Xsuy9PFM="}, {"i": "oaA8IDlAH0n5cBWm", "c": "Of43lM1L4XqdFFQ7ygxmpT/4eWfBmOgyhcMwPxC2YHSTn9PEn1PHPs01PRZpeQxKLpR1ckH/AGKMm8RpLGG6My7/oBdIV7355xcAqZUKh3qPGYt1eXvW25jrW8q1cKehl4yBfmLsuTBFvDiFtgUlz/fnTRtZd+JaxnBA2kn+j1WDzQrxUUDtRGRPmkvuDmbz0YpA6w9hk0y8phz5K5w5kKa4b0pI1v1D3KspE3NCbAWs/1NKkh6ZB3WIVE/lq7YUU44hBk7N3xs9vTrCDlUZmoOyCq6fFIJqVOqbvRDd8ERWJcGc04KmXHFZFSKPjNQnLZ4EoUk8wT4ewWuDd8ZEt7fi2m8rywkWsmgk87C7YVjCuBTXIaKoQ3rfNCR7SXvH0DSxpxcOK9uP6D/fQ/JyiNmueGWPeSAG2kkZ27C2/jLg516lSR/HSgUqejVTo1KpswLieloxsNncGCPIyVVJOvuBiMDrT/NwyVsVOCosUIdD4u0+UXf0jaGGRLL6Qyek5WzE9TlrfbMpn86Blv6Piisqgdn2xR/U3PdquZxfa5dVKA3iCM8z8OZrRhtUVppButR1cOSK9okt4bXJjP3Xoc9kpWqtF+xS1LR1CHePRs4gdV9PWGk0uNtRjJ3fqOC7kWaMSrfI8ZiaPPNAE3TxJAq4JPfUWg9Wx6XEQW8XMxmFXP2qVNcrLNOO83qg5S1jMoaKTsBl6w8zxjnigXUaBQXv/30H9XLzkE+eZLkC1A0YwEkIEK35bRoBi1UIg9Fhjrw1W4r61e50fVR6nShU2zMOpefimLSDnoQjQS1VEe3MK8u0ovOB9KyO/AKqPKhvXmfQJl7JN7KuXk2hJGGP8bHvVA4Ms/dHHkBuR8L3bvWPN1QdrqE+3zVsEe98p2668qtyrUA4ZA2jCgDAkK+EYyAITX8FvcH8GhQ11rcnTcbe85N6TFvH/TgRTZ6U15FVu0CufcQkeNOs0MBMPJMgGKNivefHGwCvBg=="}, {"i": "IEe5tAguPyf1UZCJ", "c": "4KmJFrWwQgw31ljmq5SKm7xHcN7/VygfDAszkjJjPdHK0PQ8CDiYr3noVnSwBA7pesha2FqiPaYKmho/doXMmysB74hyAE32N0+0U0en/tYo2Y0J2JZlCbxEQooBHg1O3ptBylKdBjujkEtfu6xDNq5fJPJgiHeDqcamkWiYhpkXrg=="}, {"i": "iDfiFoRamTW157qR", "c": "vPmlaACPSjqJe8jF9hd00W7wsrdfhzVh3UQlFewF1HzaQwbvIO/Fon2Zp6iNRV4AXyuBd8G8LDxXFHolCkN/775O39e8DOD1bRzL54d79SUzLsktcqjAkqaEQ5XWLi9f6UA6RQA7t8d2XuLlLN8isEnQAeUSe9R+4HGIA5GP7hU="}, {"i": "z02m/0V00vWS7vwn", "c": "PEBVjdZKX3Wa6FYP5Lqrk2Haq28KpIVJsHpICx+1JV2GlKdIjGNPPAVacxFjaGRMAsuzbrqNpG1z+lgKROtsdF6iM2a4Qe2D/whNvxBd5chwWPb0Ak5SGVpZwtYb/pM8/zRYbU4P9b3WMnrcnPx+4H+SFxRJtMLJIyTK1neRQbDvFlo="}, {"i": "rGeIAIbeBbraoUfp", "c": "kfHZ3J2eWSSr6zAgCY4aWbYZJOlaRhdZMQ5ii6flbNMjYTcLxcSgi1pKFs5vGUcbDj7A55/S5QiQ4C41kXkD1dl/ppXXhpyY3eqgOKiPh3ycgMPeo5nLlUT0xDMgt7j4VqNpqtsm1UtlnuZifs+5e6aKm1RdEjbZ52ofAu11zsgU"}, {"i": "ulclv5NKZUHA1ehH", "c": "2Q9b0NRe1/yT/zNfS4rwxnEvzPHZnH7QiNRDcAduJN+kpFCz3Atgq5CzmOYQUDEBCTMuHHSuyFT85uP2F/RAsc/IMwqYLwexltCro1ScoIQJGRl0Poib6iS2U8cFAqjSVe8f6DrZXs8/SUCnJxDQz+EWeUxVhcdbXHq46YQQJ3mWcA=="}, {"i": "8xZCLR2xnXyh7mZs", "c": "AzhKZIHGefPHbnq8hQT3aaF/c3IbuqS7uRcOry/elCAXv7xI1tjsAQaaDRcnlimgwTJShmveKCFhxYmmSt5DqaHN059GkyxmZZaIfRk3VYBVydjRNA7zH4o4s65yFDK3B5feVkQYWvFsqf5OnKPj4AA9DiEepDrYdqFQ8e7BrsyABcaP"}, {"i": "va3RsTak5m7+djc9", "c": "KoHK0WnINU4b1okhpMt+ZKFdKZfaaopJndDTPbQ9wZJJ0V0QN2P9FEp1SpdqwZqVMDOQKKZwl2RTk4cD2coXXSjfqycdlj+LHXZnjUkLhgAc4mBpANJYMnsDboRSm1poYv1C7BXtFkCqYUl7m8l/tHQUzjCdEUR8j+6UVVlaPnkU"}, {"i": "YZsJDRlvqggX4B2n", "c": "I6sXrtz7czYrHCCQJjZ+8345vsB1k/xI277JFKIq+jFn51KxueI7rtjoXIBBA5lNm5x9zSRrKcixYrEI0BT23NZ1HwVj8Sls5L1RB7bPrKkDB9dwuewCQGtNVykCfiu1yb3I2PPWrMaFTTPxyuuq8FjGeghcVAc9oRt0HOboHcWcUg=="}, {"i": "vrYy9TlnvMsUWlKk", "c": "CgyZHB6Y7toba7FZg89yCa18PUuXi6pJy0DRI6CnAffSIHII1+fubhTDkdVqeoq/1jM1SsKM8GwmOakkuSY5a8roaCPS/0I4G5oF1xpbqxBJz7EO8EpjErQjMRLJQbda44ABOAVCQFXttXZ7vH4XxUYlBTQoj321joT7RXsD5qU="}, {"i": "INQ3/+tgduDJJKaT", "c": "KMJdt2af8J+XfdMCX+qiR3gpqj7oZ5Av7Z2zn3AgOsLl/3x5thNfp4xWe5SFE32J3VmMfel+dPw33srIvWac2jEJrvg0j51fJNNcr916r4uFls+etszAmZ7TzRl96fCdWpM0JocRKbwX4rBOV5gTcmyQSAUsN1d7lfWT0ip5"}, {"i": "qvxNp2Lq9vn2LMm/", "c": "Yi3VkcuDaPNzfoRWCFy48CK+ifs078cynlJ8I0+khv699So1LAQzSNBHRGU0h0NsKlD1xyr0xmWJjQApgjRcDUdLKod2R1lvlbaVxxvsSHGIepXoRfglndayovqCNqWxLmw/RSSdKipUQThM161UCFncI+Y+2G6LOaYPR7aa"}, {"i": "qX868fyNjIwoROjq", "c": "sY6emT/clX/NwRBiRSas+jeBfUIAz7f9CfBRoQE2V929AXEO5dH8B0mN3Wnr6eH9XK+hV1jY2w7HMMmJEH9Esbo0XkNIuJz6rVh2CwDWYO0jpN4LgWT+IsJfo5cGvv88yI2cCWF+W9Arbii8XspY8wgXOORLzThInc0B1v2yFjwGLrQ="}, {"i": "aQ/BvKxeGuxCzXP/", "c": "hHlcxsV+dahPSBUhKJO/ZJUZYqbyp+1Z1M3CMR9z2s/DJdIBWEFJGlMMIvNm6fQGqQVLgHSKoNugQ8W2PdnT+rsCV8GnoYESHbCUjhkmxCtcBC7KTh2EZXH9w/VLVzbMzl+21TQn1i7vU5ScMYrT1UvBHbJ1VeVh2PE/HBT28Lgt+mo="}, {"i": "W42Q8Ri+TwBnXzD7", "c": "6wYNlBz22PoLLaYG/BdVK1aO1CHgjinZpZplsMAU7GLVQIilzJqBYIzfUwhnPESwANA76IKG974DsxaGWzwraPEx0vx4GbOtB7LTtN09KJpzq1g/M9w0s/D/q6O8kxK5iXcwxSs8Xjc14kBUPRmbs8umNcQS/qSrnaDvnxm4zSU="}, {"i": "iXFQF3ygAvVx1St3", "c": "fH7txxJFNRR9I8AVBf+zrWHJ7ySiV1clVtmKclmMKsey+cUCTNCC3abb9uKzfi9ZYrG0eGvu7dDweBhCDJ38H2BLPOGVkd+n8Snf/7ce1eqBrvj2BS/IVgg2DCbBVNWkNYI/2iELX6rEyOsVgs3z8gpREendSNbznOtj2fWcxu+uTxI="}, {"i": "aOf6502kCzhhuAeb", "c": "mfhyDDKNbVrgmxcCmDNxwT66dsuKIdOHg/1hwyZwx19YlWRMHVzJfZn1sePTivLE0fhidCNcEBcpjf3L+8gISAR8hynWMaysK9QtgwGEQmDuOzhEN1Z3UiuGk5w6IBirrdifjhGp+afB87i0o3mmBlCdIGFO1mgJflrKkpmCfsYWTjg="}, {"i": "IUILXOLNun5Kq1bj", "c": "f4IRyXSkDbjGzjDfFD6Ot9HJ9lGPZaWoVPEHjdDNuimJNYsT4LWWVHuBiKkHbGnyqumeX6AYg3uMf708UmCHwrJmmuybXJyKv6rCz0KD77IkRe5qSRvB1N3fz8E0i3XscmkyhFr1X0c/YGhiaNnpmdH81HyE9QkSfcKJyPchNsU="}, {"i": "6l9oR3AzR2MSb3oC", "c": "b5IGrwI5xHIvwJ7ZkDXVsdePeOPABk8y0WZYx4OqEC9qoIUbl8V1b2Sn2o2sJf6NIXYT5Wr5xR2KQi9UXrykoAqVhLO+effDvpLAf8B5SizFaMxOaKMYzmSUbGmLdD6MfvkqPxBD1OrE/BbpqHbDEW2e7rBOMS4f5iub4gZG"}, {"i": "dw7Q7OIhjsP5v1ie", "c": "T5gC/QywaINFaoEonIVoAmSKmVRYJLEsKOStzw8OXTDjVGGq7OxmvQUJWhuuQGIHnomccqtnHV2xyyO6fCjSYlQ5sxqWRuLW7G2wM2qsezkTcassoxwuaA2jSD+L+6Ij8zUq8FimXwLMWxbobUK38pjQxG6F1JB3uNA9f3FmrL1VjlTk7K/l1x0Yyg=="}]};
+const d64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+let me=null;
+async function unlock(ph,pin){const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(ph+':'+pin),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(B.s),iterations:200000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const b of B.e){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(b.i)},k,d64(b.c));return JSON.parse(new TextDecoder().decode(pt))}catch(e){}}return null}
+function render(){
+ const d=document.getElementById('p-documents'),a=document.getElementById('p-admin');
+ for(const pg of [d,a]){pg.querySelector('.signin').hidden=!!me;pg.querySelector('.signedin').hidden=!me}
+ if(!me){a.querySelector('.admin-body').innerHTML='';return}
+ d.querySelector('.hi').textContent='Hi, '+me.n.split(' ')[0];
+ d.querySelector('.folder').href=me.f;
+ a.querySelector('.hi').textContent='Signed in as '+me.n+'.';
+ if(me.a)a.querySelector('.admin-body').innerHTML=me.a;else a.querySelector('.admin-body').textContent='This page is only for MMA officers.';
+}
+document.querySelectorAll('form.lf').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const x=f.dataset.x,m=f.querySelector('.msg');m.textContent='Checking...';
+ const ph=document.getElementById(x+'ph').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');const pin=document.getElementById(x+'pin').value.replace(/\D/g,'');
+ let r=null;try{r=await unlock(ph,pin)}catch(z){}
+ if(!r){m.textContent='That phone number and PIN did not match. Try again, or email mmaofmena@gmail.com.';return}
+ m.textContent='';document.getElementById(x+'pin').value='';me=r;render()}));
+document.querySelectorAll('.out').forEach(b=>b.addEventListener('click',()=>{me=null;render()}));
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

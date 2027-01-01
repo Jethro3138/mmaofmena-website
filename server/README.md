@@ -12,7 +12,7 @@ Never put phone numbers, folder links, or keys in this repository. It is public.
 ## Setup
 1. Share the sheet (editor) and the Member Documents folder (viewer) with the MMA account.
 2. As the MMA account, open the sheet, then Extensions > Apps Script. Add `Code.gs`, `Setup.html` and `appsscript.json`.
-3. Reload the sheet. Use the **MMA logins** menu: *Set up my admin login*, then *Connect Twilio*.
+3. Reload the sheet. Use the **MMA logins** menu: *Set up my admin login*, then *Connect Twilio*. *Check the Twilio connection* tells you if the saved key works; it sends no texts.
 4. Deploy > New deployment > Web app, run as the MMA account, access Anyone. Put its address in `index.html` as `API`.
 5. Finish the go-live checklist kept in the project notes.
 

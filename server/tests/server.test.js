@@ -61,6 +61,7 @@ test('admin locks after five misses', () => {
 });
 test('member sign-in never opens admin, and setup is refused to visitors', () => {
   const w = make(), token = signIn(w); assert.equal(w.call('me', { token }).admin, undefined);
-  for (const f of ['saveAdmin', 'saveTwilio', 'signEveryoneOut', 'unlockAll']) { assert.throws(() => w.ctx[f]('a', 'b', 'c'), /Not allowed/); assert.equal(w.call(f, {}).error, 'bad_request'); }
+  for (const f of ['saveAdmin', 'saveTwilio', 'checkTwilio', 'signEveryoneOut', 'unlockAll']) { assert.throws(() => w.ctx[f]('a', 'b', 'c'), /Not allowed/); assert.equal(w.call(f, {}).error, 'bad_request'); }
   assert.equal(JSON.parse(w.raw('not json')).error, 'server'); assert.equal(w.call('constructor', {}).error, 'bad_request');
 });
+test('a secret pasted twice is kept once', () => { const w = make(), s = 'a1'.repeat(15) + 'zz'; assert.equal(w.ctx.once_(s + s), s); assert.equal(w.ctx.once_(s), s); assert.equal(w.ctx.once_(s + 'b'.repeat(32)), s + 'b'.repeat(32)); });

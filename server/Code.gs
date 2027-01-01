@@ -279,6 +279,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('MMA logins')
     .addItem('Set up my admin login', 'openAdminSetup')
     .addItem('Connect Twilio', 'openTwilioSetup')
+    .addItem('Check the Twilio connection', 'checkTwilio')
     .addSeparator()
     .addItem('Sign everyone out', 'signEveryoneOut')
     .addItem('Unlock after too many tries', 'unlockAll')
@@ -324,7 +325,26 @@ function saveTwilio(service, key, secret) {
   if (!/^VA[0-9a-f]{32}$/i.test(service)) throw new Error('The Service SID starts with VA.');
   if (!/^SK[0-9a-f]{32}$/i.test(key)) throw new Error('The API key SID starts with SK.');
   if (!secret) throw new Error('Paste the API key secret too.');
+  secret = once_(secret);
   props_().setProperty('twilio', JSON.stringify({ service: service, key: key, secret: secret }));
+}
+
+/** The secret box hides what is typed, so pasting twice is easy to miss: keep one copy. */
+function once_(s) {
+  const half = s.length / 2;
+  return s.length >= 64 && s.slice(0, half) === s.slice(half) ? s.slice(0, half) : s;
+}
+
+/** Asks Twilio two questions that never send a text, to see if the saved key works. */
+function checkTwilio() {
+  ownerOnly_();
+  const t = JSON.parse(props_().getProperty('twilio') || '{}');
+  if (t.secret && once_(t.secret) !== t.secret) { t.secret = once_(t.secret); props_().setProperty('twilio', JSON.stringify(t)); }
+  const send = twilio_('Verifications', { To: '+1', Channel: 'sms' });                     // 400 = allowed, bad number
+  const check = twilio_('VerificationCheck', { To: '+12025550123', Code: '000000' });      // 404 = allowed, no such code
+  const saved = 'Saved key: ' + String(t.key || 'none').slice(0, 6) + '..., secret has ' + String(t.secret || '').length + ' characters';
+  const say = (what, r, good) => what + ': ' + (r.code === good ? 'OK' : 'problem ' + r.code + ' ' + (r.body.code || '') + ' ' + (r.body.message || ''));
+  SpreadsheetApp.getUi().alert('Twilio connection', say('Sending codes', send, 400) + '\n' + say('Checking codes', check, 404) + '\n' + saved, SpreadsheetApp.getUi().ButtonSet.OK);
 }
 
 function signEveryoneOut() { ownerOnly_(); clearKeys_('s_'); }

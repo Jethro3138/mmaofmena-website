@@ -359,7 +359,7 @@ const pages=['home','forms','documents','bylaws','contact','admin'];
 function show(){let p=location.hash.slice(1);if(!pages.includes(p))p='home';for(const x of pages)document.getElementById('p-'+x).classList.toggle('on',x===p);document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
 document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.to).scrollIntoView({behavior:'smooth'})}));
 // Address of the login server (server/Code.gs). Nothing private is kept in this page.
-const API='__LOGIN_SERVER__';
+const API='https://script.google.com/macros/s/AKfycbxAdtXKl8UIkaBruFm9X0eQ4bapZFkAm52epYy97wuWHr5b1wRutuZw449wm5abgBbj/exec';
 const $=i=>document.getElementById(i);
 async function api(action,q){
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...q,action})});return await r.json()}

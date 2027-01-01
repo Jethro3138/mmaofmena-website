@@ -16,4 +16,4 @@ Never put phone numbers, folder links, or keys in this repository. It is public.
 4. Deploy > New deployment > Web app, run as the MMA account, access Anyone. Put its address in `index.html` as `API`.
 5. Finish the go-live checklist kept in the project notes.
 
-Tests: `node --test test/*.test.js`
+Tests: `node --test server/tests/*.test.js`

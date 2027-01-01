@@ -34,7 +34,7 @@ module.exports = function () {
       w.texts.push({ url, ...o.payload });
       const ok = url.endsWith('Verifications') || o.payload.Code === w.twilio;
       return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ status: ok ? 'approved' : 'pending' }) }; } } });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../server/Code.gs'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../Code.gs'), 'utf8'), ctx);
   w.ctx = ctx;
   w.raw = body => ctx.doPost({ postData: { contents: body } }).t;
   w.call = (action, q) => JSON.parse(w.raw(JSON.stringify({ action, ...q })));

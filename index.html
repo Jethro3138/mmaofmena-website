@@ -56,6 +56,10 @@ footer a{color:#fff}
 .lf input{font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
 .lf .go,button.go{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;background:var(--main);color:#fff;padding:13px;border-radius:10px;min-height:48px;margin-top:8px}
 .go.big{display:inline-flex;justify-content:center;background:#c8102e;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px 28px;border-radius:10px;min-height:56px}
+.chk{display:flex;gap:10px;align-items:center}.lf .chk input{width:22px;min-height:22px;height:22px}
+[hidden]{display:none!important}
+.files{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;max-width:720px}
+.files button,.files a{display:block;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--main);border-radius:10px;padding:13px 16px;min-height:48px;cursor:pointer;text-decoration:none;overflow-wrap:anywhere}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 .linkbtn{background:none;border:0;color:var(--main);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
@@ -139,27 +143,35 @@ footer a{color:#fff}
 <div class="page" id="p-documents">
   <section><div class="wrap">
     <h1>My documents</h1>
-    <p>Your MMA policy, your state letters, and your assessment bills are kept in your own folder. Sign in with your phone number and your birthday to open it.</p>
+    <p>Your MMA policy, your state letters, and your assessment bills are kept here. Sign in with your cell number and we will text you a code. There is no password to remember.</p>
     <div class="signin">
-      <form class="lf" data-x="d">
-        <label for="dph">Phone number</label>
+      <form class="lf" id="f-phone">
+        <label for="dph">Cell number</label>
         <input id="dph" type="tel" inputmode="tel" autocomplete="tel" placeholder="479-555-1234" required>
-        <label for="dpin">PIN (your birthday as 8 numbers, like 03151980 for March 15, 1980)</label>
-        <input id="dpin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+        <button type="submit" class="go">Text me a code</button>
+        <p class="tag msg" role="status"></p>
+      </form>
+      <form class="lf" id="f-code" hidden>
+        <p>If that number is on our member list, a code is on its way.</p>
+        <label for="dcode">Code</label>
+        <input id="dcode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 numbers" required>
+        <label class="chk"><input id="dkeep" type="checkbox"> Remember this device for 30 days</label>
         <button type="submit" class="go">Sign in</button>
         <p class="tag msg" role="status"></p>
+        <p><button type="button" class="linkbtn" id="callme">Call me with the code instead</button><br><button type="button" class="linkbtn" id="restart">Use a different number</button></p>
       </form>
     </div>
     <div class="signedin" hidden>
       <h2 class="hi"></h2>
-      <a class="go big folder" href="#" target="_blank" rel="noopener">Open my documents</a>
+      <ul class="files"></ul>
+      <p class="tag msg" role="status"></p>
       <p><button type="button" class="linkbtn out">Sign out</button></p>
     </div>
     <div class="grid" style="margin-top:28px">
-      <div class="card"><h3>What's in your folder</h3><p>Your MMA policy, a state letter for each vehicle, and your assessment bills. New letters are added when you report a new vehicle.</p></div>
-      <div class="card"><h3>Can't get in or can't find your papers?</h3><p>Call or text Jethro at 479-469-3138, or email mmaofmena@gmail.com.</p><div class="duo"><a class="go" href="tel:+14794693138">Call</a><a class="go" href="sms:+14794693138">Text</a></div></div>
+      <div class="card"><h3>What's in here</h3><p>Your MMA policy, a state letter for each vehicle, and your assessment bills. New letters are added when you report a new vehicle.</p></div>
+      <div class="card"><h3>Can't get in or can't find your papers?</h3><p>If your cell number changed, or no code comes, call or text Jethro at 479-469-3138, or email mmaofmena@gmail.com.</p><div class="duo"><a class="go" href="tel:+14794693138">Call</a><a class="go" href="sms:+14794693138">Text</a></div></div>
     </div>
-    <div class="note">You can view and print your documents, but you can't change or delete them. Please don't share your folder link with others.</div>
+    <div class="note">You can view and print your documents, but you can't change or delete them. We will never call or text to ask you for your code, so please don't give it to anyone.</div>
   </div></section>
 </div>
 
@@ -297,18 +309,18 @@ footer a{color:#fff}
     <h1>Admin</h1>
     <div class="signin">
       <p>For MMA of Mena officers only.</p>
-      <form class="lf" data-x="a">
-        <label for="aph">Phone number</label>
-        <input id="aph" type="tel" inputmode="tel" autocomplete="tel" placeholder="479-555-1234" required>
-        <label for="apin">Admin PIN (4 numbers)</label>
-        <input id="apin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+      <form class="lf" id="f-admin">
+        <input type="text" name="username" autocomplete="username" value="MMA admin" hidden>
+        <label for="apw">Password</label>
+        <input id="apw" type="password" autocomplete="current-password" required>
+        <label for="acode">Code from your authenticator app</label>
+        <input id="acode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 numbers" required>
         <button type="submit" class="go">Sign in</button>
         <p class="tag msg" role="status"></p>
       </form>
     </div>
     <div class="signedin" hidden>
-      <p class="hi"></p>
-      <div class="admin-body"></div>
+      <div class="grid admin-body"></div>
       <p><button type="button" class="linkbtn out">Sign out</button></p>
     </div>
   </div></section>
@@ -346,27 +358,67 @@ document.getElementById('all').innerHTML=forms.map(card).join('');
 const pages=['home','forms','documents','bylaws','contact','admin'];
 function show(){let p=location.hash.slice(1);if(!pages.includes(p))p='home';for(const x of pages)document.getElementById('p-'+x).classList.toggle('on',x===p);document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
 document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.to).scrollIntoView({behavior:'smooth'})}));
-const B={"s": "R4JT2sshUytqH0JTRHDgcQ==", "e": [{"i": "/pPRzllUjCBna+ah", "c": "OYatzdZUiEiAS0nqAI/5MCC+8pGL70rCU7GhekfQA3DxHlrRwsgw95Sd7qWO67IdDfTuH8tMTFbtCPKNMew9H+kNWXCMgGXkRy5NgSXtuoHlhkOv0OZCEhmkt/bQ/IorVonSbMHdK2wr2+1TEw+mRVlD1Pmj3f02V3OWZBL47zTElysErHv5sBDXXzSOpZrjactR31eGzng+xyhXJe+lCKH/wtmrn/iwOl+6RRM3hqsDxbg2wRPbr34WgBA9XMqtiKNc4z/MVv1JsIdHzpzecHUyXQiS74SPC7K7kSjw8zePxnhOAhknB/f0Nym/TQ/Cr9ac1sc4+s0bOgFSddy/7WN2NS1SYvbKzDL6VrCvqg+rm8r567zpgs1/E5j+w6o15nY230v+oEAVLKmQf5DXPAdY8IpQhx9JJM9h+c3hME+tlhwM9rXD1Ka9//ByRsTDFNSFQxZscf5LbQ7m+lvEpeA9VQQKGsTCTdQ3u6fUzHUUISBFZtas1Vh4dotB+1oi9oISjl7NcTKAxd7CO6Dvynn4Pv7lc7OWSfoVnx2u3a8p/RF9ZOIxtlXJBxOHjkiJvaHoY8ilJ37e4GWaP8A9udT0LhcOt5JPcNKA1TOvYA/o5aK3IFzTeN2RfSpzmsu4b4YFC3N7cMdJSaEn6jhy4ACMFW+KfVCZHzD0nkBe64hJSCBB5b5Jt+KO8cTNNmUBfAz/7zgJWS8Bb7VZrE0JOAtuBGyi1FjG7F3EqSD7KriwysqnWwa93Ouw5qV34QSBmhu16Mvyn1JIcX2aI+cei5V28XUAhacYg67dM8OrIUVWt2OvzKTJk8TBOif4AdS5sXjnguXp2gXogdk23SReWLaBcWhKP1Gkk9wcdrs7X6TbHj4NgC2mt2UrZE9gU9qudYeXyYLLTX12ApcHA6xqK58XF10Oh3drlxPsDBqzwABw/6324Kyauq5VxVAfrLTZ7qGQGpUDGXry1Tcp0SHbOl4lT8mGpd+Xsuy9PFM="}, {"i": "oaA8IDlAH0n5cBWm", "c": "Of43lM1L4XqdFFQ7ygxmpT/4eWfBmOgyhcMwPxC2YHSTn9PEn1PHPs01PRZpeQxKLpR1ckH/AGKMm8RpLGG6My7/oBdIV7355xcAqZUKh3qPGYt1eXvW25jrW8q1cKehl4yBfmLsuTBFvDiFtgUlz/fnTRtZd+JaxnBA2kn+j1WDzQrxUUDtRGRPmkvuDmbz0YpA6w9hk0y8phz5K5w5kKa4b0pI1v1D3KspE3NCbAWs/1NKkh6ZB3WIVE/lq7YUU44hBk7N3xs9vTrCDlUZmoOyCq6fFIJqVOqbvRDd8ERWJcGc04KmXHFZFSKPjNQnLZ4EoUk8wT4ewWuDd8ZEt7fi2m8rywkWsmgk87C7YVjCuBTXIaKoQ3rfNCR7SXvH0DSxpxcOK9uP6D/fQ/JyiNmueGWPeSAG2kkZ27C2/jLg516lSR/HSgUqejVTo1KpswLieloxsNncGCPIyVVJOvuBiMDrT/NwyVsVOCosUIdD4u0+UXf0jaGGRLL6Qyek5WzE9TlrfbMpn86Blv6Piisqgdn2xR/U3PdquZxfa5dVKA3iCM8z8OZrRhtUVppButR1cOSK9okt4bXJjP3Xoc9kpWqtF+xS1LR1CHePRs4gdV9PWGk0uNtRjJ3fqOC7kWaMSrfI8ZiaPPNAE3TxJAq4JPfUWg9Wx6XEQW8XMxmFXP2qVNcrLNOO83qg5S1jMoaKTsBl6w8zxjnigXUaBQXv/30H9XLzkE+eZLkC1A0YwEkIEK35bRoBi1UIg9Fhjrw1W4r61e50fVR6nShU2zMOpefimLSDnoQjQS1VEe3MK8u0ovOB9KyO/AKqPKhvXmfQJl7JN7KuXk2hJGGP8bHvVA4Ms/dHHkBuR8L3bvWPN1QdrqE+3zVsEe98p2668qtyrUA4ZA2jCgDAkK+EYyAITX8FvcH8GhQ11rcnTcbe85N6TFvH/TgRTZ6U15FVu0CufcQkeNOs0MBMPJMgGKNivefHGwCvBg=="}, {"i": "IEe5tAguPyf1UZCJ", "c": "4KmJFrWwQgw31ljmq5SKm7xHcN7/VygfDAszkjJjPdHK0PQ8CDiYr3noVnSwBA7pesha2FqiPaYKmho/doXMmysB74hyAE32N0+0U0en/tYo2Y0J2JZlCbxEQooBHg1O3ptBylKdBjujkEtfu6xDNq5fJPJgiHeDqcamkWiYhpkXrg=="}, {"i": "iDfiFoRamTW157qR", "c": "vPmlaACPSjqJe8jF9hd00W7wsrdfhzVh3UQlFewF1HzaQwbvIO/Fon2Zp6iNRV4AXyuBd8G8LDxXFHolCkN/775O39e8DOD1bRzL54d79SUzLsktcqjAkqaEQ5XWLi9f6UA6RQA7t8d2XuLlLN8isEnQAeUSe9R+4HGIA5GP7hU="}, {"i": "z02m/0V00vWS7vwn", "c": "PEBVjdZKX3Wa6FYP5Lqrk2Haq28KpIVJsHpICx+1JV2GlKdIjGNPPAVacxFjaGRMAsuzbrqNpG1z+lgKROtsdF6iM2a4Qe2D/whNvxBd5chwWPb0Ak5SGVpZwtYb/pM8/zRYbU4P9b3WMnrcnPx+4H+SFxRJtMLJIyTK1neRQbDvFlo="}, {"i": "rGeIAIbeBbraoUfp", "c": "kfHZ3J2eWSSr6zAgCY4aWbYZJOlaRhdZMQ5ii6flbNMjYTcLxcSgi1pKFs5vGUcbDj7A55/S5QiQ4C41kXkD1dl/ppXXhpyY3eqgOKiPh3ycgMPeo5nLlUT0xDMgt7j4VqNpqtsm1UtlnuZifs+5e6aKm1RdEjbZ52ofAu11zsgU"}, {"i": "ulclv5NKZUHA1ehH", "c": "2Q9b0NRe1/yT/zNfS4rwxnEvzPHZnH7QiNRDcAduJN+kpFCz3Atgq5CzmOYQUDEBCTMuHHSuyFT85uP2F/RAsc/IMwqYLwexltCro1ScoIQJGRl0Poib6iS2U8cFAqjSVe8f6DrZXs8/SUCnJxDQz+EWeUxVhcdbXHq46YQQJ3mWcA=="}, {"i": "8xZCLR2xnXyh7mZs", "c": "AzhKZIHGefPHbnq8hQT3aaF/c3IbuqS7uRcOry/elCAXv7xI1tjsAQaaDRcnlimgwTJShmveKCFhxYmmSt5DqaHN059GkyxmZZaIfRk3VYBVydjRNA7zH4o4s65yFDK3B5feVkQYWvFsqf5OnKPj4AA9DiEepDrYdqFQ8e7BrsyABcaP"}, {"i": "va3RsTak5m7+djc9", "c": "KoHK0WnINU4b1okhpMt+ZKFdKZfaaopJndDTPbQ9wZJJ0V0QN2P9FEp1SpdqwZqVMDOQKKZwl2RTk4cD2coXXSjfqycdlj+LHXZnjUkLhgAc4mBpANJYMnsDboRSm1poYv1C7BXtFkCqYUl7m8l/tHQUzjCdEUR8j+6UVVlaPnkU"}, {"i": "YZsJDRlvqggX4B2n", "c": "I6sXrtz7czYrHCCQJjZ+8345vsB1k/xI277JFKIq+jFn51KxueI7rtjoXIBBA5lNm5x9zSRrKcixYrEI0BT23NZ1HwVj8Sls5L1RB7bPrKkDB9dwuewCQGtNVykCfiu1yb3I2PPWrMaFTTPxyuuq8FjGeghcVAc9oRt0HOboHcWcUg=="}, {"i": "vrYy9TlnvMsUWlKk", "c": "CgyZHB6Y7toba7FZg89yCa18PUuXi6pJy0DRI6CnAffSIHII1+fubhTDkdVqeoq/1jM1SsKM8GwmOakkuSY5a8roaCPS/0I4G5oF1xpbqxBJz7EO8EpjErQjMRLJQbda44ABOAVCQFXttXZ7vH4XxUYlBTQoj321joT7RXsD5qU="}, {"i": "INQ3/+tgduDJJKaT", "c": "KMJdt2af8J+XfdMCX+qiR3gpqj7oZ5Av7Z2zn3AgOsLl/3x5thNfp4xWe5SFE32J3VmMfel+dPw33srIvWac2jEJrvg0j51fJNNcr916r4uFls+etszAmZ7TzRl96fCdWpM0JocRKbwX4rBOV5gTcmyQSAUsN1d7lfWT0ip5"}, {"i": "qvxNp2Lq9vn2LMm/", "c": "Yi3VkcuDaPNzfoRWCFy48CK+ifs078cynlJ8I0+khv699So1LAQzSNBHRGU0h0NsKlD1xyr0xmWJjQApgjRcDUdLKod2R1lvlbaVxxvsSHGIepXoRfglndayovqCNqWxLmw/RSSdKipUQThM161UCFncI+Y+2G6LOaYPR7aa"}, {"i": "qX868fyNjIwoROjq", "c": "sY6emT/clX/NwRBiRSas+jeBfUIAz7f9CfBRoQE2V929AXEO5dH8B0mN3Wnr6eH9XK+hV1jY2w7HMMmJEH9Esbo0XkNIuJz6rVh2CwDWYO0jpN4LgWT+IsJfo5cGvv88yI2cCWF+W9Arbii8XspY8wgXOORLzThInc0B1v2yFjwGLrQ="}, {"i": "aQ/BvKxeGuxCzXP/", "c": "hHlcxsV+dahPSBUhKJO/ZJUZYqbyp+1Z1M3CMR9z2s/DJdIBWEFJGlMMIvNm6fQGqQVLgHSKoNugQ8W2PdnT+rsCV8GnoYESHbCUjhkmxCtcBC7KTh2EZXH9w/VLVzbMzl+21TQn1i7vU5ScMYrT1UvBHbJ1VeVh2PE/HBT28Lgt+mo="}, {"i": "W42Q8Ri+TwBnXzD7", "c": "6wYNlBz22PoLLaYG/BdVK1aO1CHgjinZpZplsMAU7GLVQIilzJqBYIzfUwhnPESwANA76IKG974DsxaGWzwraPEx0vx4GbOtB7LTtN09KJpzq1g/M9w0s/D/q6O8kxK5iXcwxSs8Xjc14kBUPRmbs8umNcQS/qSrnaDvnxm4zSU="}, {"i": "iXFQF3ygAvVx1St3", "c": "fH7txxJFNRR9I8AVBf+zrWHJ7ySiV1clVtmKclmMKsey+cUCTNCC3abb9uKzfi9ZYrG0eGvu7dDweBhCDJ38H2BLPOGVkd+n8Snf/7ce1eqBrvj2BS/IVgg2DCbBVNWkNYI/2iELX6rEyOsVgs3z8gpREendSNbznOtj2fWcxu+uTxI="}, {"i": "aOf6502kCzhhuAeb", "c": "mfhyDDKNbVrgmxcCmDNxwT66dsuKIdOHg/1hwyZwx19YlWRMHVzJfZn1sePTivLE0fhidCNcEBcpjf3L+8gISAR8hynWMaysK9QtgwGEQmDuOzhEN1Z3UiuGk5w6IBirrdifjhGp+afB87i0o3mmBlCdIGFO1mgJflrKkpmCfsYWTjg="}, {"i": "IUILXOLNun5Kq1bj", "c": "f4IRyXSkDbjGzjDfFD6Ot9HJ9lGPZaWoVPEHjdDNuimJNYsT4LWWVHuBiKkHbGnyqumeX6AYg3uMf708UmCHwrJmmuybXJyKv6rCz0KD77IkRe5qSRvB1N3fz8E0i3XscmkyhFr1X0c/YGhiaNnpmdH81HyE9QkSfcKJyPchNsU="}, {"i": "6l9oR3AzR2MSb3oC", "c": "b5IGrwI5xHIvwJ7ZkDXVsdePeOPABk8y0WZYx4OqEC9qoIUbl8V1b2Sn2o2sJf6NIXYT5Wr5xR2KQi9UXrykoAqVhLO+effDvpLAf8B5SizFaMxOaKMYzmSUbGmLdD6MfvkqPxBD1OrE/BbpqHbDEW2e7rBOMS4f5iub4gZG"}, {"i": "dw7Q7OIhjsP5v1ie", "c": "T5gC/QywaINFaoEonIVoAmSKmVRYJLEsKOStzw8OXTDjVGGq7OxmvQUJWhuuQGIHnomccqtnHV2xyyO6fCjSYlQ5sxqWRuLW7G2wM2qsezkTcassoxwuaA2jSD+L+6Ij8zUq8FimXwLMWxbobUK38pjQxG6F1JB3uNA9f3FmrL1VjlTk7K/l1x0Yyg=="}]};
-const d64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-let me=null;
-async function unlock(ph,pin){const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(ph+':'+pin),'PBKDF2',false,['deriveKey']);
- const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(B.s),iterations:200000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt']);
- for(const b of B.e){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(b.i)},k,d64(b.c));return JSON.parse(new TextDecoder().decode(pt))}catch(e){}}return null}
-function render(){
- const d=document.getElementById('p-documents'),a=document.getElementById('p-admin');
- for(const pg of [d,a]){pg.querySelector('.signin').hidden=!!me;pg.querySelector('.signedin').hidden=!me}
- if(!me){a.querySelector('.admin-body').innerHTML='';return}
- d.querySelector('.hi').textContent='Hi, '+me.n.split(' ')[0];
- d.querySelector('.folder').href=me.f;
- a.querySelector('.hi').textContent='Signed in as '+me.n+'.';
- if(me.a)a.querySelector('.admin-body').innerHTML=me.a;else a.querySelector('.admin-body').textContent='This page is only for MMA officers.';
-}
-document.querySelectorAll('form.lf').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const x=f.dataset.x,m=f.querySelector('.msg');m.textContent='Checking...';
- const ph=document.getElementById(x+'ph').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');const pin=document.getElementById(x+'pin').value.replace(/\D/g,'');
- let r=null;try{r=await unlock(ph,pin)}catch(z){}
- if(!r){m.textContent='That phone number and PIN did not match. Try again, or email mmaofmena@gmail.com.';return}
- m.textContent='';document.getElementById(x+'pin').value='';me=r;render()}));
-document.querySelectorAll('.out').forEach(b=>b.addEventListener('click',()=>{me=null;render()}));
+// Address of the login server (server/Code.gs). Nothing private is kept in this page.
+const API='https://script.google.com/macros/s/AKfycbxAdtXKl8UIkaBruFm9X0eQ4bapZFkAm52epYy97wuWHr5b1wRutuZw449wm5abgBbj/exec';
+const $=i=>document.getElementById(i);
+async function api(action,q){
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...q,action})});return await r.json()}
+ catch(e){return{ok:false,error:'server'}}}
+const OOPS='Something went wrong on our end. Please try again in a minute, or call Jethro at 479-469-3138.';
+const say=(f,t)=>{f.querySelector('.msg').textContent=t};
+// One sign-in per page section: d = My documents, a = Admin
+const box={d:$('p-documents'),a:$('p-admin')},tok={};
+function keep(x,t,long){tok[x]=t;try{sessionStorage.removeItem('mma-'+x);localStorage.removeItem('mma-'+x);if(t)(long?localStorage:sessionStorage).setItem('mma-'+x,t)}catch(e){}}
+function view(x,on){box[x].querySelector('.signin').hidden=on;box[x].querySelector('.signedin').hidden=!on}
+async function load(x){
+ const r=await api('me',{token:tok[x]});
+ if(r.error==='signed_out'){keep(x,null);view(x,false);return r}
+ if(!r.ok)return r;
+ if(x==='a'){box.a.querySelector('.admin-body').innerHTML=r.links.map(card).join('')}
+ else{
+  box.d.querySelector('.hi').textContent='Hi, '+r.name.split(' ')[0];
+  say(box.d.querySelector('.signedin'),r.files.length?'':'There are no papers in your folder yet.');
+  box.d.querySelector('.files').replaceChildren(...r.files.map(f=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=f.name.replace(/\.pdf$/i,'');b.addEventListener('click',()=>openFile(f,b));li.append(b);return li}));
+ }
+ view(x,true);return r}
+async function openFile(f,b){
+ const s=box.d.querySelector('.signedin'),w=window.open('','_blank');
+ if(w)w.document.body.textContent='Opening your document...';
+ b.disabled=true;say(s,'Opening...');
+ const r=await api('file',{token:tok.d,id:f.id});
+ b.disabled=false;
+ if(!r.ok){if(w)w.close();if(r.error==='signed_out'){keep('d',null);view('d',false);say($('f-phone'),'Please sign in again.');return}
+  say(s,r.error==='too_big'||r.error==='not_found'?'That one would not open. Call or text Jethro at 479-469-3138 for a copy.':OOPS);return}
+ const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))],{type:r.type}));
+ if(w){w.location=u;const a=document.createElement('a');a.href=u;a.download=r.name;a.textContent='Tap here to save it instead.';say(s,"Didn't open? ");s.querySelector('.msg').append(a)}
+ else{const a=document.createElement('a');a.href=u;a.target='_blank';a.textContent='Tap again to open: '+b.textContent;b.replaceWith(a);say(s,'')}}
+function busy(f,on){f.querySelectorAll('button').forEach(b=>b.disabled=on)}
+async function send(call){
+ const f=call?$('f-code'):$('f-phone'),ph=$('dph').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+ if(ph.length!==10){say(f,'Please enter all 10 numbers of your cell number.');return}
+ busy(f,true);say(f,call?'Calling...':'Sending...');
+ const r=await api('start',{phone:ph,call:!!call});busy(f,false);
+ if(!r.ok){say(f,OOPS);return}
+ say(f,call?'If that number is on our member list, your phone will ring shortly. You can ask for one code a minute.':'');
+ $('f-phone').hidden=true;$('f-code').hidden=false;$('dcode').focus()}
+function restart(){$('f-phone').hidden=false;$('f-code').hidden=true;$('dcode').value='';say($('f-code'),'')}
+$('f-phone').addEventListener('submit',e=>{e.preventDefault();send(false)});
+$('callme').addEventListener('click',()=>send(true));
+$('restart').addEventListener('click',restart);
+$('f-code').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;busy(f,true);say(f,'Checking...');
+ const long=$('dkeep').checked,r=await api('check',{phone:$('dph').value,code:$('dcode').value,remember:long});
+ if(r.ok){keep('d',r.token,long);const l=await load('d');say(f,l.ok?'':OOPS);if(l.ok)restart()}
+ else say(f,r.error==='no_match'?'That code did not work. Check it, or go back and ask for a new one.':OOPS);
+ busy(f,false)});
+$('f-admin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;busy(f,true);say(f,'Checking...');
+ const r=await api('admin',{password:$('apw').value,code:$('acode').value});
+ if(r.ok){keep('a',r.token,false);const l=await load('a');say(f,l.ok?'':OOPS);f.reset()}
+ else say(f,r.error==='no_match'?'That did not match. Wait for a new code in the app and try again. After 5 misses, it locks for 15 minutes.':OOPS);
+ busy(f,false)});
+for(const x of ['d','a']){
+ box[x].querySelector('.out').addEventListener('click',()=>{api('signout',{token:tok[x]});keep(x,null);box[x].querySelector(x==='a'?'.admin-body':'.files').replaceChildren();view(x,false)});
+ try{tok[x]=sessionStorage.getItem('mma-'+x)||localStorage.getItem('mma-'+x)}catch(e){}
+ if(tok[x])load(x)}
 window.addEventListener('hashchange',show);show();
 }
 </script>

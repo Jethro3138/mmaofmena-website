@@ -13,7 +13,7 @@ module.exports = function () {
   const iter = a => { let i = 0; return { hasNext: () => i < a.length, next: () => a[i++] }; };
   const pdf = Buffer.from('%PDF-1.4 test');
   const file = id => ({ getId: () => id, getName: () => w.files[id].n, getMimeType: () => 'application/pdf', isTrashed: () => false, getSize: () => 13,
-    getParents: () => iter([{ getId: () => w.files[id].p }]), getBlob: () => ({ getContentType: () => 'application/pdf', getBytes: () => signed(pdf) }) });
+    getParents: () => iter([]), getBlob: () => ({ getContentType: () => 'application/pdf', getBytes: () => signed(pdf) }) });
   const props = { getProperty: k => w.props[k] ?? null, setProperty: (k, v) => { w.props[k] = v; }, deleteProperty: k => { delete w.props[k]; },
     getProperties: () => ({ ...w.props }), getKeys: () => Object.keys(w.props) };
   const FakeDate = class extends Date { static now() { return w.clock; } };

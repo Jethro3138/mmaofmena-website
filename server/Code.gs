@@ -109,13 +109,12 @@ function file_(q) {
   if (!s || !s.member) return { ok: false, error: 'signed_out' };
   const gone = { ok: false, error: 'not_found' };
   if (!/^[\w-]{10,100}$/.test(String(q.id || ''))) return gone;
-  let f;
-  try { f = DriveApp.getFileById(q.id); } catch (err) { return gone; }
-  // Only files sitting directly in this member's own folder.
-  let mine = false;
-  const parents = f.getParents();
-  while (parents.hasNext()) if (parents.next().getId() === s.member.folder) mine = true;
-  if (!mine || f.isTrashed()) return gone;
+  // Only files sitting directly in this member's own folder. Look inside the
+  // folder: a file's own getParents() comes back empty for link-shared files.
+  let f = null;
+  const it = DriveApp.getFolderById(s.member.folder).getFiles();
+  while (!f && it.hasNext()) { const x = it.next(); if (x.getId() === q.id) f = x; }
+  if (!f || f.isTrashed()) return gone;
   if (f.getSize() > LIMITS.maxFileBytes) return { ok: false, error: 'too_big' };
   const google = f.getMimeType().indexOf('application/vnd.google-apps.') === 0;
   const blob = google ? f.getAs('application/pdf') : f.getBlob();

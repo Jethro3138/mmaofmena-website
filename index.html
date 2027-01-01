@@ -390,7 +390,7 @@ async function openFile(f,b){
  if(!r.ok){if(w)w.close();if(r.error==='signed_out'){keep('d',null);view('d',false);say($('f-phone'),'Please sign in again.');return}
   say(s,r.error==='too_big'||r.error==='not_found'?'That one would not open. Call or text Jethro at 479-469-3138 for a copy.':OOPS);return}
  const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))],{type:r.type}));
- if(w){w.location=u;say(s,'')}
+ if(w){w.location=u;const a=document.createElement('a');a.href=u;a.download=r.name;a.textContent='Tap here to save it instead.';say(s,"Didn't open? ");s.querySelector('.msg').append(a)}
  else{const a=document.createElement('a');a.href=u;a.target='_blank';a.textContent='Tap again to open: '+b.textContent;b.replaceWith(a);say(s,'')}}
 function busy(f,on){f.querySelectorAll('button').forEach(b=>b.disabled=on)}
 async function send(call){
